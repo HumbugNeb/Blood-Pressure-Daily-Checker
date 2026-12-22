@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this app's own files may load or run, and it may not contact any other website -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blood Pressure Daily Checker</title>
+<meta name="description" content="A simple daily blood pressure diary for iPhone. Point the camera at your monitor, check the numbers, answer three quick questions, and it's saved privately on your phone.">
+<meta name="theme-color" content="#ffd3b0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BP Checker">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="install" hidden>
+  <h1 tabindex="-1">Put this on your Home Screen first</h1>
+  <ol>
+    <li>Tap the <b>Share</b> button (a square with an arrow pointing up).</li>
+    <li>Tap <b>Add to Home Screen</b>.</li>
+    <li>Tap <b>Add</b>, then open the app from its new icon.</li>
+  </ol>
+  <div class="actions"><button class="plain" data-go="home">Use it here instead</button></div>
+</section>
+
+<section id="home" hidden>
+  <h1 tabindex="-1" id="today"></h1>
+  <p id="latest"></p>
+  <div id="scene" aria-hidden="true">
+    <div id="homeSun"></div>
+    <svg class="hills" viewBox="0 0 400 100" preserveAspectRatio="none"><path fill="#ff9d6c" d="M0 55Q90 0 200 45T400 25V100H0Z"/><path fill="#ec6f4e" d="M0 80Q120 35 240 70T400 60V100H0Z"/></svg>
+  </div>
+  <ul class="week" id="homeWeek"></ul>
+  <div class="actions">
+    <button class="main huge" id="start"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h10l4-7h12l4 7h10v25H4z"/><circle cx="24" cy="23" r="7.5"/></svg>Take a picture</button>
+    <button class="plain" data-go="list">My readings</button>
+  </div>
+</section>
+
+<section id="camera" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div id="frame"><i>SYS</i><i>DIA</i><i>PULSE</i></div>
+  <h1 tabindex="-1" id="hint" aria-live="polite"></h1>
+  <div class="actions">
+    <button class="plain" id="typeInstead">Type the numbers in</button>
+    <button class="quiet" data-go="home">Cancel</button>
+  </div>
+</section>
+
+<section id="check" hidden>
+  <h1 tabindex="-1">Is this right?</h1>
+  <canvas id="shot" role="img" aria-label="The picture of your monitor"></canvas>
+  <dl class="card">
+    <div><dt>Top number</dt><dd id="cSys"></dd></div>
+    <div><dt>Bottom number</dt><dd id="cDia"></dd></div>
+    <div><dt>Pulse</dt><dd id="cPulse"></dd></div>
+  </dl>
+  <div class="actions">
+    <button class="main" id="right">Yes, that's right</button>
+    <button class="plain" id="fix">No, fix it</button>
+  </div>
+</section>
+
+<section id="type" hidden>
+  <h1 tabindex="-1">Type the numbers</h1>
+  <form id="form" novalidate>
+    <label>Top number (SYS)<input id="tSys" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    <label>Bottom number (DIA)<input id="tDia" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    <label>Pulse<input id="tPulse" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    <p id="wrong" role="alert"></p>
+    <div class="actions">
+      <button class="main">Next</button>
+      <button type="button" class="quiet" id="sendShot" hidden>Send the picture that didn't scan</button>
+      <button type="button" class="quiet" data-go="home">Cancel</button>
+    </div>
+  </form>
+</section>
+
+<section id="question" hidden>
+  <div id="step" role="img"></div>
+  <h1 tabindex="-1" id="ask"></h1>
+  <div id="mood" aria-hidden="true"><div id="face"></div></div>
+  <output id="score" for="slider"></output>
+  <p id="word" aria-live="polite"></p>
+  <div id="track">
+    <input type="range" id="slider" min="1" max="10" step="1" aria-labelledby="ask">
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+  <div id="ends"><span id="low"></span><span id="high"></span></div>
+  <div class="actions">
+    <button class="main" id="next">Next</button>
+    <button class="quiet" id="back">Back</button>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <div id="cheer" aria-hidden="true"></div>
+  <h1 tabindex="-1">Well done, that's saved!</h1>
+  <div class="card">
+    <p class="big" id="dReading"></p>
+    <p id="dPulse"></p>
+    <p class="small" id="dAverage"></p>
+  </div>
+  <ul class="week" id="doneWeek"></ul>
+  <div class="actions"><button class="main" data-go="home">Finish</button></div>
+</section>
+
+<section id="list" hidden>
+  <h1 tabindex="-1">My readings</h1>
+  <p id="average"></p>
+  <ul id="rows"></ul>
+  <p class="small">This is a diary, not medical advice. If a reading worries you, call your GP or 111.</p>
+  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 4</p>
+  <div class="actions">
+    <button class="main" id="send">Send to family or GP</button>
+    <button class="plain" data-go="home">Back</button>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

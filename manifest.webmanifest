@@ -1,0 +1,16 @@
+{
+  "name": "Blood Pressure Daily Checker",
+  "short_name": "BP Checker",
+  "description": "A simple daily blood pressure diary for iPhone. Point the camera at your monitor, check the numbers, answer three quick questions, and it's saved privately on your phone.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffd3b0",
+  "theme_color": "#ffd3b0",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
