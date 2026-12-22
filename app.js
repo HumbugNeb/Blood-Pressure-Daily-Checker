@@ -131,7 +131,7 @@ function show(id) {
   if (id === 'list') showList();
   for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id;
   scrollTo(0, 0);
-  [...document.querySelectorAll(`#${id} h1`)].find(h => h.offsetParent || id === 'camera').focus({ preventScroll: true });
+  document.querySelector(`#${id} h1`).focus({ preventScroll: true });
 }
 
 function showHome() {
@@ -350,6 +350,19 @@ document.addEventListener('visibilitychange', () => {
 navigator.serviceWorker?.register('sw.js');
 const onIphone = /iPhone|iPad/.test(navigator.userAgent), installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const inSafari = /Version\/.*Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent);
-$('inSafari').hidden = !inSafari;
-$('notSafari').hidden = inSafari;
-show(onIphone && !installed ? 'install' : 'home');
+const dots = Number(navigator.userAgent.match(/Version\/(\d+)/)?.[1]) >= 26;       // newer Safari keeps Share behind three dots
+
+// Apple only allows this from Safari's own buttons, so the app can point at them but not press them
+$('getIcon').hidden = !onIphone || installed;
+$('iconHow').textContent = inSafari ? "Use Safari's own buttons, at the very bottom of your phone, below this page."
+  : 'This only works in the Safari app. Copy the link, open Safari, and paste it in.';
+$('iconSteps').replaceChildren(...(inSafari ? [...(dots ? ['Press \u2022\u2022\u2022 where the arrow points'] : []),
+  dots ? 'Press Share' : 'Press Share (a square with an arrow) where the arrow points', 'Press Add to Home Screen', 'Press Add'] : []).map(text => {
+  const li = document.createElement('li');
+  li.textContent = text;
+  return li;
+}));
+$('copy').textContent = inSafari ? "Can't see those? Copy the link" : 'Copy the link';
+$('arrow').style.display = inSafari ? '' : 'none';
+$('arrow').classList.toggle('right', dots);
+show('home');

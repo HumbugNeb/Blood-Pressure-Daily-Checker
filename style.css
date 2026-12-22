@@ -50,15 +50,13 @@ button:focus-visible, input:focus-visible { outline: 4px solid var(--ink); outli
 .week .now { color: var(--ink); }
 .week .now i { outline: 3px solid var(--coral); outline-offset: 2px; }
 
-#inSafari, #notSafari { display: grid; gap: 1rem; }
-ol { list-style: none; padding: 0; display: grid; gap: 0.7rem; counter-reset: n; }
-ol li { counter-increment: n; background: var(--card); border-radius: 1.5rem; padding: 0.8rem 1rem; display: flex; align-items: center; gap: 0.8rem; line-height: 1.25; }
-ol li::before { content: counter(n); font-weight: 800; color: var(--coral); }
-ol svg, ol img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 0.8rem; }
-ol svg { background: var(--blush); padding: 0.5rem; fill: var(--ink); }
-ol .line { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-ol small { display: block; font-size: 1rem; color: var(--soft); }
-#install .actions { gap: 0; text-align: center; }
+/* Getting the icon: plain steps, and an arrow pointing at Safari's own buttons under the page */
+ol { padding-left: 1.6rem; display: grid; gap: 0.6rem; }
+ol li::marker { font-weight: 800; color: var(--coral); }
+#install { padding-bottom: 5.5rem; }
+#arrow { position: fixed; bottom: 0.5rem; left: 50%; width: 3rem; margin-left: -1.5rem; fill: none; stroke: var(--coral); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1s ease-in-out infinite alternate; }
+#arrow.right { left: auto; right: 1.25rem; }
+@keyframes nudge { from { transform: translateY(-14px); } }
 
 /* Camera: the picture fills the phone and the box marks where the monitor's screen goes */
 #camera { position: fixed; inset: 0; max-width: none; overflow: hidden; background: #2a0f1d; color: #fff; text-align: center; }
@@ -122,4 +120,4 @@ label input { font: inherit; font-size: 2.4rem; font-weight: 800; width: 7rem; h
 #list .actions { position: sticky; bottom: 0; margin-inline: -1.25rem; padding: 1.5rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 1.25rem); }
 
 @media (max-height: 700px) { .huge { min-height: 7.5rem; } dd { font-size: 2.5rem; } section { gap: 0.75rem; } #cheer { margin-block: 0.5rem 0; } #mood { width: 6.5rem; } #score { font-size: 3.5rem; min-height: 3.5rem; } }
-@media (prefers-reduced-motion: reduce) { #cheer, #dots i.pop, .sun .rain { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #cheer, #dots i.pop, .sun .rain, #arrow { animation: none; } }
