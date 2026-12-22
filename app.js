@@ -131,7 +131,7 @@ function show(id) {
   if (id === 'list') showList();
   for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id;
   scrollTo(0, 0);
-  document.querySelector(`#${id} h1`).focus({ preventScroll: true });
+  [...document.querySelectorAll(`#${id} h1`)].find(h => h.offsetParent || id === 'camera').focus({ preventScroll: true });
 }
 
 function showHome() {
@@ -335,6 +335,10 @@ $('next').onclick = () => {
   step < QUESTIONS.length - 1 ? showQuestion(step + 1) : finish();
 };
 $('back').onclick = () => (step ? showQuestion(step - 1) : showType());
+$('copy').onclick = async () => {
+  const link = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(link); $('copy').textContent = 'Copied. Now open Safari'; } catch { prompt('Copy this link, then paste it into Safari:', link); }
+};
 $('send').onclick = () => share({ text: 'Blood pressure readings\n\n' + load().reverse()
   .map(r => `${day(r.time)}, ${time(r.time)}: ${r.sys}/${r.dia}, pulse ${r.pulse}. ${answers(r)}`).join('\n') });
 
@@ -345,4 +349,7 @@ document.addEventListener('visibilitychange', () => {
 
 navigator.serviceWorker?.register('sw.js');
 const onIphone = /iPhone|iPad/.test(navigator.userAgent), installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const inSafari = /Version\/.*Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent);
+$('inSafari').hidden = !inSafari;
+$('notSafari').hidden = inSafari;
 show(onIphone && !installed ? 'install' : 'home');

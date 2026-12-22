@@ -21,13 +21,27 @@
 <body>
 
 <section id="install" hidden>
-  <h1 tabindex="-1">Put this on your Home Screen first</h1>
-  <ol>
-    <li>Tap the <b>Share</b> button (a square with an arrow pointing up).</li>
-    <li>Tap <b>Add to Home Screen</b>.</li>
-    <li>Tap <b>Add</b>, then open the app from its new icon.</li>
-  </ol>
-  <div class="actions"><button class="plain" data-go="home">Use it here instead</button></div>
+  <div id="inSafari">
+    <h1 tabindex="-1">Put this on your Home Screen</h1>
+    <ol>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="16" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="25" cy="16" r="3"/></svg>
+        <p>Tap the <b>three dots</b> next to the web address. <small>No dots? Go to step 2.</small></p></li>
+      <li><svg class="line" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 13H7v15h18V13h-4M16 20V4M11 9l5-5 5 5"/></svg>
+        <p>Tap <b>Share</b>.</p></li>
+      <li><svg class="line" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M16 11v10M11 16h10"/></svg>
+        <p>Tap <b>Add to Home Screen</b>. <small>Can't see it? Scroll down or tap View More.</small></p></li>
+      <li><img src="icon.png" alt=""><p>Tap <b>Add</b>, then open this new icon.</p></li>
+    </ol>
+  </div>
+  <div id="notSafari" hidden>
+    <h1 tabindex="-1">Open this in Safari</h1>
+    <p>This only goes on your Home Screen from the Safari app. Copy the link, open Safari and paste it in.</p>
+    <button class="main" id="copy">Copy the link</button>
+  </div>
+  <div class="actions">
+    <button class="quiet" data-go="home">Skip and use it here</button>
+    <p class="small">Readings you save here won't move to the icon later.</p>
+  </div>
 </section>
 
 <section id="home" hidden>
@@ -117,7 +131,7 @@
   <p id="average"></p>
   <ul id="rows"></ul>
   <p class="small">This is a diary, not medical advice. If a reading worries you, call your GP or 111.</p>
-  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 4</p>
+  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 5</p>
   <div class="actions">
     <button class="main" id="send">Send to family or GP</button>
     <button class="plain" data-go="home">Back</button>

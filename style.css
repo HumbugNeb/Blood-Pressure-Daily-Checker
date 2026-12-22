@@ -50,9 +50,15 @@ button:focus-visible, input:focus-visible { outline: 4px solid var(--ink); outli
 .week .now { color: var(--ink); }
 .week .now i { outline: 3px solid var(--coral); outline-offset: 2px; }
 
-ol { list-style: none; padding: 0; display: grid; gap: 0.9rem; counter-reset: n; }
-ol li { counter-increment: n; background: var(--card); border-radius: 1.5rem; padding: 1rem 1rem 1rem 4.25rem; position: relative; }
-ol li::before { content: counter(n); position: absolute; left: 1rem; top: 0.9rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--sun); font-weight: 800; }
+#inSafari, #notSafari { display: grid; gap: 1rem; }
+ol { list-style: none; padding: 0; display: grid; gap: 0.7rem; counter-reset: n; }
+ol li { counter-increment: n; background: var(--card); border-radius: 1.5rem; padding: 0.8rem 1rem; display: flex; align-items: center; gap: 0.8rem; line-height: 1.25; }
+ol li::before { content: counter(n); font-weight: 800; color: var(--coral); }
+ol svg, ol img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 0.8rem; }
+ol svg { background: var(--blush); padding: 0.5rem; fill: var(--ink); }
+ol .line { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+ol small { display: block; font-size: 1rem; color: var(--soft); }
+#install .actions { gap: 0; text-align: center; }
 
 /* Camera: the picture fills the phone and the box marks where the monitor's screen goes */
 #camera { position: fixed; inset: 0; max-width: none; overflow: hidden; background: #2a0f1d; color: #fff; text-align: center; }
