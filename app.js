@@ -355,5 +355,19 @@ const inSafari = /Version\/.*Safari/.test(agent) && !/CriOS|FxiOS|EdgiOS|GSA|FBA
 $('inSafari').hidden = !inSafari;
 $('notSafari').hidden = inSafari;
 $('getIcon').hidden = !onIphone || installed;
-$('get').onclick = () => { location.href = 'BP-Checker.mobileconfig'; };          // an Apple profile that only adds the icon
+
+// "Get the app" gives the iPhone an Apple profile that only adds the icon.
+// GitHub labels the file as plain data, so it's handed over with Apple's own label to make the iPhone offer to install it.
+const PROFILE = 'BP-Checker.mobileconfig';
+let profile = null;
+if (onIphone && !installed && inSafari) fetch(PROFILE).then(r => (r.ok ? r.arrayBuffer() : null)).then(data => { profile = data; }).catch(() => {});
+$('get').onclick = () => {
+  if (!profile) { location.href = PROFILE; return; }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([profile], { type: 'application/x-apple-aspen-config' }));
+  link.download = PROFILE;
+  document.body.append(link);
+  link.click();
+  link.remove();
+};
 show(onIphone && !installed ? 'install' : 'home');
