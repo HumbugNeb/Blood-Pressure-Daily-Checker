@@ -348,21 +348,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 navigator.serviceWorker?.register('sw.js');
-const onIphone = /iPhone|iPad/.test(navigator.userAgent), installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-const inSafari = /Version\/.*Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent);
-const dots = Number(navigator.userAgent.match(/Version\/(\d+)/)?.[1]) >= 26;       // newer Safari keeps Share behind three dots
-
-// Apple only allows this from Safari's own buttons, so the app can point at them but not press them
+const agent = navigator.userAgent, onIphone = /iPhone|iPad/.test(agent);
+// The Home Screen icon opens "?app", so it always goes straight into the app
+const installed = location.search === '?app' || navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const inSafari = /Version\/.*Safari/.test(agent) && !/CriOS|FxiOS|EdgiOS|GSA|FBAN|FBAV|Instagram|Line\//.test(agent);
+$('inSafari').hidden = !inSafari;
+$('notSafari').hidden = inSafari;
 $('getIcon').hidden = !onIphone || installed;
-$('iconHow').textContent = inSafari ? "Use Safari's own buttons, at the very bottom of your phone, below this page."
-  : 'This only works in the Safari app. Copy the link, open Safari, and paste it in.';
-$('iconSteps').replaceChildren(...(inSafari ? [...(dots ? ['Press \u2022\u2022\u2022 where the arrow points'] : []),
-  dots ? 'Press Share' : 'Press Share (a square with an arrow) where the arrow points', 'Press Add to Home Screen', 'Press Add'] : []).map(text => {
-  const li = document.createElement('li');
-  li.textContent = text;
-  return li;
-}));
-$('copy').textContent = inSafari ? "Can't see those? Copy the link" : 'Copy the link';
-$('arrow').style.display = inSafari ? '' : 'none';
-$('arrow').classList.toggle('right', dots);
-show('home');
+$('get').onclick = () => { location.href = 'BP-Checker.mobileconfig'; };          // an Apple profile that only adds the icon
+show(onIphone && !installed ? 'install' : 'home');

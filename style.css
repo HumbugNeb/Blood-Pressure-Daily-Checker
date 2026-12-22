@@ -50,13 +50,12 @@ button:focus-visible, input:focus-visible { outline: 4px solid var(--ink); outli
 .week .now { color: var(--ink); }
 .week .now i { outline: 3px solid var(--coral); outline-offset: 2px; }
 
-/* Getting the icon: plain steps, and an arrow pointing at Safari's own buttons under the page */
-ol { padding-left: 1.6rem; display: grid; gap: 0.6rem; }
+/* Get the app */
+#install { align-items: stretch; text-align: center; }
+#bigIcon { align-self: center; width: 6.5rem; border-radius: 1.5rem; box-shadow: 0 8px 24px rgb(199 98 43 / 0.35); }
+#inSafari, #notSafari { display: grid; gap: 1rem; }
+ol { text-align: left; padding-left: 1.6rem; display: grid; gap: 0.5rem; }
 ol li::marker { font-weight: 800; color: var(--coral); }
-#install { padding-bottom: 5.5rem; }
-#arrow { position: fixed; bottom: 0.5rem; left: 50%; width: 3rem; margin-left: -1.5rem; fill: none; stroke: var(--coral); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1s ease-in-out infinite alternate; }
-#arrow.right { left: auto; right: 1.25rem; }
-@keyframes nudge { from { transform: translateY(-14px); } }
 
 /* Camera: the picture fills the phone and the box marks where the monitor's screen goes */
 #camera { position: fixed; inset: 0; max-width: none; overflow: hidden; background: #2a0f1d; color: #fff; text-align: center; }
@@ -120,4 +119,4 @@ label input { font: inherit; font-size: 2.4rem; font-weight: 800; width: 7rem; h
 #list .actions { position: sticky; bottom: 0; margin-inline: -1.25rem; padding: 1.5rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 1.25rem); }
 
 @media (max-height: 700px) { .huge { min-height: 7.5rem; } dd { font-size: 2.5rem; } section { gap: 0.75rem; } #cheer { margin-block: 0.5rem 0; } #mood { width: 6.5rem; } #score { font-size: 3.5rem; min-height: 3.5rem; } }
-@media (prefers-reduced-motion: reduce) { #cheer, #dots i.pop, .sun .rain, #arrow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #cheer, #dots i.pop, .sun .rain { animation: none; } }

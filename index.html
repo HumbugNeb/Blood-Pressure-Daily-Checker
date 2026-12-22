@@ -21,13 +21,24 @@
 <body>
 
 <section id="install" hidden>
-  <h1 tabindex="-1">Get the icon</h1>
-  <p id="iconHow"></p>
-  <ol id="iconSteps"></ol>
-  <button class="main" data-go="home">Back to the app</button>
-  <button class="plain" id="copy"></button>
-  <p class="small">Best done before your first reading. Readings saved here don't move to the icon.</p>
-  <svg id="arrow" viewBox="0 0 48 64" aria-hidden="true"><path d="M24 4v52M6 38l18 20 18-20"/></svg>
+  <img id="bigIcon" src="icon.png" alt="">
+  <h1 tabindex="-1">Blood Pressure Daily Checker</h1>
+  <div id="inSafari">
+    <button class="main" id="get">Get the app</button>
+    <ol>
+      <li>Tap <b>Allow</b>, then <b>Close</b>.</li>
+      <li>Open your iPhone's <b>Settings</b> app.</li>
+      <li>Tap <b>Profile Downloaded</b>, near the top. If it isn't there, look in <b>General</b>, then <b>VPN &amp; Device Management</b>.</li>
+      <li>Tap <b>Install</b> and follow it through.</li>
+    </ol>
+    <p>Then the sun icon is on your Home Screen.</p>
+    <p class="small">Your iPhone will say this is "Not Signed", because it isn't from the App Store. It only adds the icon, and you can remove it at any time.</p>
+  </div>
+  <div id="notSafari">
+    <p>To get the app, open this link in Safari.</p>
+    <button class="main" id="copy">Copy the link</button>
+  </div>
+  <button class="quiet" data-go="home">Use it in the browser instead</button>
 </section>
 
 <section id="home" hidden>
@@ -41,7 +52,7 @@
   <div class="actions">
     <button class="main huge" id="start"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h10l4-7h12l4 7h10v25H4z"/><circle cx="24" cy="23" r="7.5"/></svg>Take a picture</button>
     <button class="plain" data-go="list">My readings</button>
-    <button class="quiet" id="getIcon" data-go="install" hidden>Put the icon on my Home Screen</button>
+    <button class="quiet" id="getIcon" data-go="install" hidden>Get the app</button>
   </div>
 </section>
 
@@ -118,7 +129,7 @@
   <p id="average"></p>
   <ul id="rows"></ul>
   <p class="small">This is a diary, not medical advice. If a reading worries you, call your GP or 111.</p>
-  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 6</p>
+  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 7</p>
   <div class="actions">
     <button class="main" id="send">Send to family or GP</button>
     <button class="plain" data-go="home">Back</button>
