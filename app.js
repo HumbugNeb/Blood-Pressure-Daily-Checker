@@ -1,4 +1,4 @@
-import { readScreen, possible, SCREEN_W, PAD, PIC_W, PIC_H } from './reader.js';
+import { createReader, possible, SCREEN_W, PAD, PIC_W, PIC_H } from './reader.js';
 
 // Security: refuse to run inside another website's page, where taps could be tricked
 if (window.top !== window) { document.body.replaceChildren(); throw new Error('Framing is not allowed'); }
@@ -147,10 +147,11 @@ function showHome() {
 }
 
 // ---------- Camera ----------
-let stream = null, timer = 0, session = 0, seen = [], lastShot = null;
+let stream = null, timer = 0, session = 0, reader = null, recent = [], lastShot = null;
 
 async function startCamera() {
-  draft = {}; seen = []; lastShot = null;
+  draft = {}; reader = createReader(); recent = []; lastShot = null;
+  $('light').hidden = true;
   $('hint').textContent = 'Starting the camera';
   $('frame').className = '';
   show('camera');
@@ -193,18 +194,20 @@ function scan() {
   if ($('video').videoWidth) {
     const shot = takeShot(), px = shot.getContext('2d').getImageData(0, 0, PIC_W, PIC_H).data, gray = new Float32Array(PIC_W * PIC_H);
     for (let i = 0; i < gray.length; i++) gray[i] = 0.3 * px[i * 4] + 0.59 * px[i * 4 + 1] + 0.11 * px[i * 4 + 2];
-    const r = readScreen(gray);
+    const r = reader.add(gray);                                                // combines this picture with the last few seconds
     lastShot = shot;
-    seen = [...seen, r].slice(-6);
-    // Only trust a reading when 3 of the last 6 pictures agree on every number
-    const same = seen.filter(s => !s.problem && s.sys === r.sys && s.dia === r.dia && s.pulse === r.pulse);
-    if (!r.problem && same.length >= 3) return showCheck(r, shot);
-    $('frame').className = seen.some(s => !s.problem) ? 'near' : '';
-    const glare = seen.filter(s => s.problem === 'glare').length >= 4;
-    const hint = seen.some(s => !s.problem) ? 'Hold still' : glare ? 'Tilt the phone to avoid the shine' : "Fit the monitor's screen in the box";
+    if (!r.problem) return showCheck(r, shot);
+    recent = [...recent, r].slice(-8);
+    const often = test => recent.filter(test).length >= 5;
+    const dark = gray.reduce((sum, v) => sum + v, 0) / gray.length < 45;
+    if (dark && stream?.getVideoTracks()[0]?.getCapabilities?.().torch) $('light').hidden = false;
+    $('frame').className = often(p => p.near) ? 'near' : '';
+    const hint = often(p => p.problem === 'glare') ? 'Slowly tilt the phone to move the shine'
+      : often(p => p.near) ? 'Nearly there, keep it in the box'
+      : dark ? "It's a bit dark here. Try more light" : "Fit the monitor's screen in the box";
     if ($('hint').textContent !== hint) $('hint').textContent = hint;
   }
-  timer = setTimeout(scan, 120);
+  timer = setTimeout(scan, 90);
 }
 
 function showCheck(r, shot) {
@@ -305,7 +308,42 @@ async function share(data) {
   try { await navigator.share(data); } catch (e) { if (e.name !== 'AbortError') alert("Sharing isn't available here."); }
 }
 
+// ---------- Backup ----------
+// The backup is a small text file. Restoring adds any readings that are missing and never changes or removes one.
+async function saveBackup() {
+  const list = load(), name = `BP backup ${new Date().toISOString().slice(0, 10)}.txt`;
+  if (!list.length) return alert('There are no readings to back up yet.');
+  const file = new File([JSON.stringify({ app: 'Blood Pressure Daily Checker', readings: list })], name, { type: 'text/plain' });
+  if (navigator.canShare?.({ files: [file] })) return share({ files: [file] });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file); link.download = name;
+  link.click();
+}
+
+async function restoreBackup(file) {
+  let found = [];
+  try { found = JSON.parse(await file.text()).readings.filter(valid); } catch { /* not a backup: handled below */ }
+  if (!found.length) return alert("That file isn't a backup from this app. Nothing was changed.");
+  const list = load(), have = new Set(list.map(r => r.time));
+  const extra = found.filter(r => !have.has(r.time) && have.add(r.time))
+    .map(({ time, sys, dia, pulse, feeling, calm, sleep }) => ({ time, sys, dia, pulse, feeling, calm, sleep }));
+  if (extra.length) save([...list, ...extra].sort((a, b) => a.time - b.time));
+  showList();
+  alert(extra.length ? `Added ${extra.length} reading${extra.length === 1 ? '' : 's'} from the backup.` : 'You already have every reading in that backup.');
+}
+
 // ---------- Buttons ----------
+$('backup').onclick = saveBackup;
+$('restore').onclick = () => $('backupFile').click();
+$('backupFile').onchange = async () => {
+  const [file] = $('backupFile').files;
+  if (file) await restoreBackup(file);
+  $('backupFile').value = '';
+};
+$('light').onclick = () => {
+  stream?.getVideoTracks()[0]?.applyConstraints({ advanced: [{ torch: true }] }).catch(() => {});
+  $('light').hidden = true;
+};
 for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => show(b.dataset.go);
 $('start').onclick = startCamera;
 $('typeInstead').onclick = () => { draft = {}; showType(); };

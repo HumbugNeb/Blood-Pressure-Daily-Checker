@@ -62,6 +62,7 @@
   <div id="frame"><i>SYS</i><i>DIA</i><i>PULSE</i></div>
   <h1 tabindex="-1" id="hint" aria-live="polite"></h1>
   <div class="actions">
+    <button class="plain" id="light" hidden>Turn the light on</button>
     <button class="plain" id="typeInstead">Type the numbers in</button>
     <button class="quiet" data-go="home">Cancel</button>
   </div>
@@ -129,8 +130,11 @@
   <h1 tabindex="-1">My readings</h1>
   <p id="average"></p>
   <ul id="rows"></ul>
+  <button class="plain" id="backup">Save a backup</button>
+  <button class="plain" id="restore">Restore a backup</button>
+  <input type="file" id="backupFile" accept=".txt,text/plain" hidden>
   <p class="small">This is a diary, not medical advice. If a reading worries you, call your GP or 111.</p>
-  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 7</p>
+  <p class="small">Your readings stay on this phone. Nobody else can see them unless you send them. No cookies, no tracking, no account. Version 8</p>
   <div class="actions">
     <button class="main" id="send">Send to family or GP</button>
     <button class="plain" data-go="home">Back</button>
